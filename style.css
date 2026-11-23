@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 html{
     scroll-behavior:smooth;
 }
@@ -126,12 +127,11 @@ body::before{
 }
 
 /* Botones categorías */
-.z1{ top:55.4%; }
-.z2{ top:62.3%; }
-.z3{ top:69.2%; }
-.z4{ top:76.0%; }
-.z5{ top:83.0%; }
-.z6{ top:90.0%; }
+.z1{ top:42.4%; height:13.7%; }
+.z2{ top:65.4%; height:7.4%; }
+.z3{ top:73.6%; height:7.4%; }
+.z4{ top:81.8%; height:7.4%; }
+.z5{ top:90.0%; height:7.4%; }
 
 /* Botones contacto */
 .contacto{
@@ -419,7 +419,7 @@ body::before{
 @media (max-width:1199px){
     body{
         padding-top:50px;
-        padding-bottom: 105px; 🔥 Esto evita que la barra inferior tape el menú IA */
+        padding-bottom: 105px; /* Evita que la barra inferior tape el menú */
     }
 }
 
@@ -694,7 +694,7 @@ body.facial, body.solar, body.capilar, body.corporal, body.maquillaje, body.prot
 
 #ancla-categorias {
     position: absolute;
-    top: 60%;
+    top: 41.0%;
 }
 
 /* ============================= */
@@ -1119,7 +1119,7 @@ body.pagina-categoria::before {
     font-size: 18px;
 }
 
-@keyframes aparecerBanner
+@keyframes aparecerBanner{
     from{ transform: translateY(100%); }
     to{ transform: translateY(0); }
 }
@@ -1301,3 +1301,177 @@ body.pagina-categoria::before {
     color: #d4edaa !important;
     -webkit-text-fill-color: #d4edaa !important;
 }
+
+
+/* ===== VIDA EN LOS BOTONES DE CATEGORÍAS ===== */
+.z1,.z2,.z3,.z4,.z5{ left:6.38%; width:87.7%; }
+.z1{ border-radius:3.97% / 12.7%; }
+.z2,.z3,.z4,.z5{ border-radius:3.44% / 20.3%; }
+.zona span{ position:absolute; pointer-events:none; }
+.zona:hover{ background:rgba(255,255,255,.07); }
+.zona:active{ background:rgba(0,0,0,.07); }
+
+/* Brillo que cruza cada botón (escalonado) */
+.shine{ inset:0; overflow:hidden; border-radius:inherit; }
+.shine::after{
+  content:""; position:absolute; top:-20%; left:-45%; width:30%; height:140%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-18deg);
+  animation:brilloBoton 6s ease-in-out infinite;
+}
+.z2 .shine::after{ animation-delay:1.2s; }
+.z3 .shine::after{ animation-delay:2.4s; }
+.z4 .shine::after{ animation-delay:3.6s; }
+.z5 .shine::after{ animation-delay:4.8s; }
+@keyframes brilloBoton{ 0%{left:-45%} 40%,100%{left:130%} }
+
+/* Flecha de los 4 botones: anillo que invita a tocar */
+.va{ left:89.68%; top:28.12%; width:7.41%; height:43.75%; border-radius:50%;
+     animation:anilloFlecha 2.4s ease-out infinite; }
+.z3 .va{ animation-delay:.4s; } .z4 .va{ animation-delay:.8s; } .z5 .va{ animation-delay:1.2s; }
+@keyframes anilloFlecha{
+  0%{ box-shadow:0 0 0 0 rgba(27,50,22,.5); }
+  70%,100%{ box-shadow:0 0 0 9px rgba(27,50,22,0); }
+}
+
+/* Botón LACA: respiración suave y brillo más cálido */
+.z1{ animation:respiraLaca 3.6s ease-in-out infinite; }
+@keyframes respiraLaca{
+  0%,100%{ box-shadow:0 0 0 0 rgba(173,193,93,0); }
+  50%{ box-shadow:0 0 18px 3px rgba(173,193,93,.45); }
+}
+.z1 .shine::after{
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),rgba(173,193,93,.26),transparent);
+  animation-duration:5s;
+}
+
+/* Letrero "RECOMENDADA POR ISA COSMETICS": anillo + destello + latido */
+.vb{ left:34.52%; top:10.17%; width:41.23%; height:12.71%; border-radius:999px;
+     background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);
+     background-size:250% 100%; background-position:150% 0;
+     animation:pulsoBadge 1.9s ease-out infinite, destelloBadge 2.8s ease-in-out infinite; }
+@keyframes pulsoBadge{
+  0%{ box-shadow:0 0 0 0 rgba(235,250,150,.85); transform:scale(1); }
+  35%{ transform:scale(1.035); }
+  70%,100%{ box-shadow:0 0 0 10px rgba(235,250,150,0); transform:scale(1); }
+}
+@keyframes destelloBadge{ 0%{ background-position:150% 0 } 60%,100%{ background-position:-50% 0 } }
+
+/* Botón "VER PRODUCTOS LACA": anillo que invita a dar clic */
+.vcta{ left:34.52%; top:72.88%; width:33.07%; height:17.8%; border-radius:999px;
+       animation:pulsoCta 2.2s ease-out infinite; }
+@keyframes pulsoCta{
+  0%{ box-shadow:0 0 0 0 rgba(239,237,223,.75); transform:scale(1); }
+  30%{ transform:scale(1.04); }
+  70%,100%{ box-shadow:0 0 0 12px rgba(239,237,223,0); transform:scale(1); }
+}
+
+/* Respeto a quien desactiva animaciones en su teléfono */
+@media (prefers-reduced-motion:reduce){
+  .zona, .zona span, .zona .shine::after{ animation:none !important; }
+}
+
+
+/* ===== LACA: botón más notorio ===== */
+.z1{ animation:laca2 2.2s ease-in-out infinite; }
+@keyframes laca2{
+  0%,100%{ box-shadow:0 0 0 2px rgba(173,193,93,.6), 0 0 12px 0 rgba(173,193,93,.4); }
+  50%{ box-shadow:0 0 0 3px rgba(222,240,130,1), 0 0 32px 10px rgba(173,193,93,.75); }
+}
+
+/* "VER PRODUCTOS LACA": late, brilla y crece */
+.vcta{
+  left:34.52%; top:72.88%; width:33.07%; height:17.8%; border-radius:999px;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);
+  background-size:250% 100%; background-position:150% 0;
+  animation:pulsoCta2 1.8s ease-out infinite, destelloCta 2.6s ease-in-out infinite;
+}
+@keyframes pulsoCta2{
+  0%{ box-shadow:0 0 0 0 rgba(255,255,230,.95); transform:scale(1); }
+  35%{ transform:scale(1.06); }
+  75%,100%{ box-shadow:0 0 0 16px rgba(255,255,230,0); transform:scale(1); }
+}
+@keyframes destelloCta{ 0%{ background-position:150% 0 } 60%,100%{ background-position:-50% 0 } }
+
+/* Indicador "TOCA AQUÍ" que empuja hacia el botón */
+.z1::after{
+  content:"👈 TOCA AQUÍ";
+  position:absolute; left:70.5%; top:75%;
+  font:700 clamp(9px,2.3vw,12px)/1 'Poppins',sans-serif; letter-spacing:.06em; white-space:nowrap;
+  color:#2c3a12; background:#dff08a; padding:.55em .9em; border-radius:999px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3); pointer-events:none;
+  animation:empuja 1.1s ease-in-out infinite;
+}
+@keyframes empuja{ 0%,100%{ transform:translateX(0) } 50%{ transform:translateX(-7px) } }
+@media (prefers-reduced-motion:reduce){ .z1::after{ animation:none; } }
+
+
+/* ===== CATEGORÍAS: MARCAS CON MÁS VIDA ===== */
+body.facial,body.corporal,body.capilar,body.maquillaje,body.proteccion,body.perfumes,body.solar{ font-family:'Poppins',sans-serif; }
+.btn-volver{ font-family:'Poppins',sans-serif; }
+
+/* Encabezado: tarjeta verde con círculos decorativos */
+.header-categoria{
+  width:calc(100% - 32px); max-width:560px; margin-top:84px; margin-bottom:26px; padding:30px 22px 28px;
+  background:linear-gradient(135deg,#4a5d23,#404d1d); border-radius:28px; position:relative; overflow:hidden;
+  box-shadow:0 14px 34px rgba(64,77,29,.28);
+}
+.header-categoria::before{ content:""; position:absolute; width:230px; height:230px; border-radius:50%; background:rgba(173,193,93,.28); right:-70px; top:-95px; }
+.header-categoria::after{ content:""; position:absolute; width:130px; height:130px; border-radius:50%; background:rgba(173,193,93,.16); left:-40px; bottom:-60px; }
+.header-categoria h1, .header-categoria p{ position:relative; z-index:1; }
+.header-categoria h1{ color:#efeddf; font-size:32px; text-shadow:none; }
+.header-categoria p{ color:#adc15d; font-size:12px; letter-spacing:.28em; margin-top:6px; }
+
+/* Lista de marcas: 1 columna en celular, 2 en pantallas grandes */
+.grid-marcas{ max-width:760px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; padding:0 20px 140px; }
+
+/* Tarjeta de marca */
+.marca{
+  height:auto !important; min-height:84px; padding:14px 18px; justify-content:flex-start; gap:14px; overflow:hidden;
+  text-transform:none; letter-spacing:0; font-size:15px; text-align:left; border-radius:22px;
+  background:#fff !important; border:1px solid rgba(173,193,93,.4);
+}
+.marca::after{ display:none; }
+.marca::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(173,193,93,.25) 50%,transparent 70%);
+  transform:translateX(-120%); animation:brilloMarca 6s ease-in-out infinite;
+}
+.marca:nth-child(2)::before{ animation-delay:1s; } .marca:nth-child(3)::before{ animation-delay:2s; }
+.marca:nth-child(4)::before{ animation-delay:3s; } .marca:nth-child(5)::before{ animation-delay:4s; }
+.marca:nth-child(6)::before{ animation-delay:5s; }
+@keyframes brilloMarca{ 0%{ transform:translateX(-120%); } 35%,100%{ transform:translateX(120%); } }
+
+.mlogo{ width:56px; height:56px; border-radius:50%; background:#fff; border:1px solid #e4e2d3; box-shadow:0 4px 12px rgba(64,77,29,.12); display:grid; place-items:center; overflow:hidden; flex:none; position:relative; }
+.mlogo img{ width:78%; height:78%; object-fit:contain; }
+.mtxt{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; position:relative; }
+.mtxt b{ font-size:15px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#242e14; }
+.mtxt small{ font-size:11.5px; font-weight:500; color:#6b7d2c; }
+.mflecha{ width:36px; height:36px; border-radius:50%; background:#404d1d; color:#efeddf; display:grid; place-items:center; font-size:24px; line-height:1; flex:none; position:relative; transition:transform .3s, background .3s; }
+.marca:hover .mflecha, .marca:active .mflecha{ transform:translateX(4px); background:#adc15d; color:#2c3a12; }
+
+/* LACA: tarjeta destacada */
+.marca-laca{
+  background:linear-gradient(135deg,#4a5d23,#404d1d) !important; border-color:#adc15d;
+  animation:brotarBoton .6s cubic-bezier(0.16,1,0.3,1) both, respiraMarca 2.6s ease-in-out infinite .8s;
+}
+.marca-laca:hover, .marca-laca:active{ background:linear-gradient(135deg,#566b2a,#404d1d) !important; }
+.marca-laca .mtxt b{ color:#efeddf; }
+.marca-laca .mtxt small{ color:#c9de78; font-weight:600; }
+.marca-laca .mflecha{ background:#adc15d; color:#2c3a12; }
+@keyframes respiraMarca{
+  0%,100%{ box-shadow:0 12px 28px rgba(64,77,29,.35), 0 0 0 0 rgba(173,193,93,.55); }
+  50%{ box-shadow:0 12px 28px rgba(64,77,29,.35), 0 0 0 8px rgba(173,193,93,0); }
+}
+@media (prefers-reduced-motion:reduce){ .marca::before, .marca-laca{ animation:none; } }
+
+
+
+/* Acceso a las paletas, debajo de la tarjeta de LACA */
+.paletas-link{
+  grid-column:1/-1; justify-self:center; margin:-6px 0 4px; padding:9px 18px; border-radius:999px;
+  background:#efeddf; border:1.5px dashed #6b7d2c; color:#404d1d;
+  font-size:12.5px; font-weight:600; text-decoration:none;
+  animation:brotarBoton .6s cubic-bezier(0.16,1,0.3,1) .3s both;
+}
+.paletas-link:hover, .paletas-link:active{ background:#fff; }
