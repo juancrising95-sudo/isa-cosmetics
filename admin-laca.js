@@ -11,9 +11,42 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .lc-sw{width:60px;height:60px;border-radius:8px;flex:none;background-size:cover;background-position:center;border:1px solid #444}
 .lc-err{color:#ff6b6b;font-size:.85rem;min-height:16px}
 .lc-hint{color:#aaa;font-size:.8rem;margin:0 0 12px}
+.modal-box{box-sizing:border-box}
+.modal-box input[type=color]{height:46px;padding:5px;cursor:pointer;box-sizing:border-box}
+#lc-donde{display:flex;flex-direction:column;gap:10px}
+.modal-box .imagen-preview-box{flex:none}
+@media(max-width:700px){
+body.admin-body{align-items:stretch}
+#panel-admin{width:100%;box-sizing:border-box}
+.admin-header{flex-wrap:wrap;gap:8px;padding:14px 16px}
+.admin-user{width:100%;justify-content:space-between}
+.admin-tabs{flex-wrap:wrap;padding:12px 16px}
+.admin-tabs .tab-btn{flex:1 1 40%}
+.tab-contenido{padding:16px}
+.filtros select{flex:1;min-width:0}
+.barra-busqueda{flex-wrap:wrap}
+.barra-busqueda input{flex-basis:100%;min-width:0;box-sizing:border-box}
+.seccion-header{gap:10px}
+.item-admin{padding:10px;gap:10px}
+.item-info{min-width:0}
+}
+.lc-manual{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 24px;background:#20260f;border-bottom:1px solid #3d4a1c;font-size:.85rem;color:#dfe6c3}
+.lc-manual span{margin-right:auto}
+.lc-manual a{padding:9px 16px;border-radius:8px;border:1px solid #adc15d;color:#dfe6c3;text-decoration:none;font-weight:bold;white-space:nowrap}
+.lc-manual a.ver{background:#adc15d;color:#1d2410}
+@media(max-width:560px){.lc-manual{padding:10px 16px}.lc-manual span{flex-basis:100%}.lc-manual a{flex:1;text-align:center}}
 .item-info .lc-donde-tag{color:#adc15d;font-size:.75rem}
-.lc-checks{display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto;border:1px solid #444;border-radius:8px;padding:8px}
+.lc-checks{display:flex;flex-direction:column;gap:0;flex:none;border:1px solid #444;border-radius:8px;padding:4px 12px;background:#111}
+.modal-box .check-label{align-items:center;gap:10px;cursor:pointer;line-height:1.35}
+.modal-box .check-label input[type=checkbox]{width:20px;height:20px;min-width:20px;flex:none;margin:0;padding:0;accent-color:#adc15d}
+.lc-checks .check-label{padding:10px 2px;border-bottom:1px solid #222}
+.lc-checks .check-label:last-child{border-bottom:0}
 </style>`)
+
+// ── Manual del sistema: barra con «Ver manual» y «Descargar PDF» ──
+$(".admin-header")?.insertAdjacentHTML("afterend", `<div class="lc-manual"><span>📖 ¿Dudas sobre cómo usar el panel?</span>
+  <a class="ver" href="manual" target="_blank" rel="noopener">Ver manual</a>
+  <a href="manual-isa-cosmetics.pdf" download="Manual ISA Cosmetics.pdf">⬇ Descargar PDF</a></div>`)
 
 // ── Pestaña "LACA" (se inyecta sola en el panel) ──
 const tabBtn = document.createElement("button")
@@ -239,7 +272,7 @@ async function abrir(c, r) {
     for (const f of campos) {
       const el = m.querySelector(`[data-k="${f.k}"]`)
       if (f.t === "checks") { d[f.k] = [...el.querySelectorAll("input:checked")].map(i => i.value); continue }
-      d[f.k] = f.t === "check" ? el.checked : f.t === "number" ? (parseInt(el.value) || 99) : (el.value.trim() || null)
+      d[f.k] = f.t === "check" ? el.checked : f.t === "number" ? (isNaN(parseInt(el.value)) ? 99 : parseInt(el.value)) : (el.value.trim() || null)
     }
     const falta = campos.find(f => f.req && !d[f.k]); if (falta) { err.textContent = "Falta completar: " + falta.l; return }
     if (c.pre) { const e = await c.pre(d, r); if (e) { err.textContent = e; return } }
@@ -335,3 +368,4 @@ async function decorar() {
 }
 let tDec; const lp = $("#lista-productos")
 if (lp) new MutationObserver(() => { clearTimeout(tDec); tDec = setTimeout(decorar, 300) }).observe(lp, { childList: true })
+if (lp && lp.children.length) decorar() // por si la lista cargó antes que este archivo

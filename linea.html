@@ -41,11 +41,11 @@ const REG = {}
 async function load() {
   let lineas = [], laminas = []
   if (lid) {
-    const [l, m] = await Promise.all([supabase.from("lineas").select("*").eq("id", lid).single(), supabase.from("laminas").select("*").eq("linea_id", lid).order("orden")])
+    const [l, m] = await Promise.all([supabase.from("lineas").select("*").eq("id", lid).eq("activo", true).single(), supabase.from("laminas").select("*").eq("linea_id", lid).eq("activo", true).order("orden")])
     if (l.error || !l.data) return null
     lineas = [l.data]; laminas = m.data || []
   } else {
-    const [l, m] = await Promise.all([supabase.from("lineas").select("*").order("orden"), supabase.from("laminas").select("*").order("orden")])
+    const [l, m] = await Promise.all([supabase.from("lineas").select("*").eq("activo", true).order("orden"), supabase.from("laminas").select("*").eq("activo", true).order("orden")])
     lineas = l.data || []; laminas = (m.data || []).filter(x => lineas.some(y => y.id === x.linea_id))
   }
   let prods = []
