@@ -5,6 +5,11 @@ const $ = i => document.getElementById(i)
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
 const num = s => parseFloat(String(s || "").replace(/[^\d.,]/g, "").replace(",", ".")) || 0
 const bs = p => String(p).replace(/^Bs\s*/i, "")
+// precio visible solo si hay precio y no está oculto; la promoción reemplaza al precio normal
+const oculto = p => p.mostrar_precio === false || !p.precio
+const efectivo = p => oculto(p) ? "" : (p.precio_promo || p.precio)
+const precioHtml = p => oculto(p) ? `<span class="cp">Consultar precio</span>`
+  : p.precio_promo ? `<span><s class="tach">Bs ${esc(bs(p.precio))}</s> Bs ${esc(bs(p.precio_promo))}</span>` : `<span>Bs ${esc(bs(p.precio))}</span>`
 // texto "real": tiene al menos una letra o número (descarta "-", ".", "•")
 const real = s => /[\p{L}\p{N}]/u.test(s || "")
 // ordena descripciones tipo "Uso y beneficios: ... Para quiénes: ..." en secciones con título
@@ -92,7 +97,7 @@ prods.forEach((p, i) => {
       ${real(nombre) ? `<div class="nm">${esc(nombre)}</div>` : ""}
       ${real(desc) ? fmt(desc) : ""}
       <div class="pz">
-        ${p.precio ? `<span>Bs ${esc(bs(p.precio))}</span>` : ""}
+        ${precioHtml(p)}
         <button class="bag" data-a="add" data-i="${i}" aria-label="Agregar al carrito"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 8a3 3 0 016 0"/></svg></button>
         <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WSP}?text=${encodeURIComponent("Hola, quiero consultar sobre: " + nombre)}">Consultar</a>
       </div>
@@ -147,7 +152,7 @@ function drawer(mode) {
     ? marcas.map(m => `<a class="mi ${m.id === marcaId ? "on" : ""}" href="productos-v2?marca=${m.id}&categoria=${categoriaId}">${esc(m.nombre)}</a>`).join("")
       + `<a class="mi" href="index.html" onclick="sessionStorage.setItem('volverCatalogo','si')">← Todas las categorías</a>`
     : cart.length
-      ? cart.map((x, k) => `<div class="ci"><div><b>${esc(x.n)}</b><small>${esc(x.b)}</small><div class="q"><button data-a="dec" data-k="${k}">−</button>${x.q}<button data-a="inc" data-k="${k}">+</button></div></div><div>Bs ${num(x.p) * x.q}</div></div>`).join("")
+      ? cart.map((x, k) => `<div class="ci"><div><b>${esc(x.n)}</b><small>${esc(x.b)}</small><div class="q"><button data-a="dec" data-k="${k}">−</button>${x.q}<button data-a="inc" data-k="${k}">+</button></div></div><div>${x.p ? "Bs " + num(x.p) * x.q : "A consultar"}</div></div>`).join("")
         + `<div class="tot"><span>Total</span><span>Bs ${total()}</span></div><button class="go" data-a="send">Enviar pedido por WhatsApp</button>`
       : "<p style='padding:20px 0'>Tu carrito está vacío. Toca la bolsa en un producto para agregarlo.</p>"
   D.classList.add("open")
@@ -167,7 +172,7 @@ document.addEventListener("click", e => {
   if (a === "x") drawer(0)
   else if (a === "add") {
     const p = prods[+t.dataset.i], ex = cart.find(x => x.id === p.id)
-    if (ex) ex.q++; else cart.push({ id: p.id, n: p.nombre, b: marca.nombre, p: p.precio, q: 1 })
+    if (ex) ex.q++; else cart.push({ id: p.id, n: p.nombre, b: marca.nombre, p: efectivo(p), q: 1 })
     saveCart(); toast("Agregado al carrito")
   } else if (a === "inc" || a === "dec") {
     const x = cart[+t.dataset.k]; x.q += a === "inc" ? 1 : -1
